@@ -1,0 +1,165 @@
+/* Import remains unchanged */
+@import 'https://www.nerdfonts.com/assets/css/webfont.css';
+
+i {
+  color: #f5c2e7; /* icons always pink */
+  margin-right: 4px;
+}
+
+body {
+  color: rgb(255 255 255 / 90%);
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  overflow: hidden;
+}
+
+div,
+span,
+p {
+  cursor: default;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+#root {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 4px;        /* internal spacing */
+  width: calc(100% - 8px); /* shrink slightly inside the widget */
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(24, 24, 37, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  gap: 12px;
+}
+
+/* Remove individual borders from left/right */
+.left,
+.right {
+  border: none;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.segment span {
+  line-height: 1;
+  display: flex;
+  align-items: center;
+}
+
+.cpu,
+.memory,
+.battery {
+  color: #a6e3a1; /* default green */
+}
+
+.cpu .high-usage,
+.memory .high-usage {
+  color: #900029; /* red if high usage */
+}
+
+/* Workspaces */
+.workspace {
+  color: transparent;
+  font-size: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-right: 5px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  opacity: 0.7;
+}
+
+.workspace:nth-child(1) { background-color: #f5e0dc; } /* Rosewater */
+.workspace:nth-child(2) { background-color: #f2cdcd; } /* Flamingo */
+.workspace:nth-child(3) { background-color: #f5c2e7; } /* Pink */
+.workspace:nth-child(4) { background-color: #cba6f7; } /* Mauve */
+
+.workspace.focused::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-sizing: border-box;
+}
+
+/* Battery */
+.battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: #f5c2e7; /* pink to match CPU/RAM icons */
+}
+
+/* Charging icon inline */
+.battery .charging-icon {
+  font-size: 10px;
+  color: #f5c2e7; /* pink */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Battery time info */
+.battery-time-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #a6e3a1; /* keep text green for status info */
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-size: 10px;
+}
+
+.battery-time-info.plugged-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #a6e3a1; /* text stays green */
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-size: 10px;
+}
